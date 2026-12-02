@@ -41,7 +41,7 @@ export async function saveSWFBytes(bytes: Uint8Array, fileName: string): Promise
     return `Saved to Documents/Zlash/${name}`;
   }
 
-  const blob = new Blob([bytes], { type: 'application/x-shockwave-flash' });
+  const blob = new Blob([bytes as BlobPart], { type: 'application/x-shockwave-flash' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
