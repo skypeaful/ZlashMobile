@@ -273,7 +273,7 @@ export function parseSWF(fileBytes: ByteArray, options: ParseSWFOptions = {}): S
   }
 
   let body: ByteArray;
-  let compressedTrailer = new Uint8Array(0);
+  let compressedTrailer: ByteArray = new Uint8Array(0);
   try {
     if (signature === 'FWS') {
       if (fileBytes.length > maxUncompressedBytes) {
