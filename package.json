@@ -1,0 +1,35 @@
+{
+  "name": "zlash-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zlash SWF / AVM1 editor port for Android ARM64 using TypeScript, Capacitor and the original Lua compiler core.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "cap:sync": "npm run build && cap sync android",
+    "android:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "android:release": "npm run cap:sync && cd android && ./gradlew assembleRelease",
+    "test:codecs": "tsc -p tsconfig.codec-tests.json && node tests/run-advanced-codecs.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.0",
+    "fengari": "^0.1.5",
+    "fflate": "^0.8.2",
+    "lzma1": "^0.8.0",
+    "harfbuzzjs": "^1.6.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.7"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

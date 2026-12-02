@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "moduleResolution": "Bundler"
+  },
+  "files": [
+    "src/types/harfbuzzjs.d.ts",
+    "tests/types/fflate-test.d.ts",
+    "src/types/fengari.d.ts",
+    "src/types/lzma1.d.ts",
+    "src/vite-env.d.ts",
+    "src/core/swf-bits.ts",
+    "src/core/shape-codec.ts",
+    "src/core/text-codec.ts",
+    "src/core/font-codec.ts",
+    "src/core/timeline.ts",
+    "src/core/binary.ts",
+    "src/core/tag-codecs.ts",
+    "src/core/scripts.ts",
+    "src/core/lua-runtime.ts",
+    "src/core/zlash-engine.ts",
+    "src/core/morph-codec.ts",
+    "src/core/filter-codec.ts",
+    "src/core/shape-renderer.ts",
+    "src/core/abc-reader.ts",
+    "src/core/csm-text-settings.ts",
+    "src/core/bitmap-codec.ts",
+    "src/core/cff-codec.ts",
+    "src/core/harfbuzz-shaper.ts"
+  ]
+}

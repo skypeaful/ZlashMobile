@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>Zlash Mobile</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">Z</div>
+        <div><strong>Zlash Mobile</strong><small>SWF / AVM1 Workbench</small></div>
+      </div>
+      <div class="file-meta"><span id="fileName">No SWF opened</span><span id="fileInfo">FWS / CWS / ZWS</span></div>
+    </header>
+
+    <main class="workspace">
+      <section class="toolbar" aria-label="Main commands">
+        <button id="openButton" class="primary">Open SWF</button>
+        <button id="saveButton">Save / Export</button>
+        <button id="saveAsButton">Save As</button>
+        <button id="showTimelineButton">Timeline</button>
+        <span class="toolbar-divider"></span>
+        <label class="small-control">Target version
+          <select id="versionSelect">
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option>
+          </select>
+        </label>
+        <label class="small-control check-control"><input id="optimizeCheck" type="checkbox" /> Optimize constant pool</label>
+        <input id="fileInput" type="file" accept=".swf,application/x-shockwave-flash" hidden />
+      </section>
+
+      <section class="work-grid">
+        <aside class="sidebar">
+          <div class="panel-head"><strong>SWF Structure</strong><span id="tagCount">0 tags</span></div>
+          <div id="tagTree" class="tree-list"><div class="empty">Open an SWF to inspect its tags.</div></div>
+          <div class="panel-head script-head"><strong>Scripts</strong><span id="scriptCount">0 scripts</span></div>
+          <div id="scriptTree" class="script-list"><div class="empty">No ActionScript blocks found.</div></div>
+        </aside>
+
+        <section class="editor-panel">
+          <div class="editor-title-row">
+            <div><strong id="selectedTitle">No script selected</strong><small id="selectedMeta">Choose a script in the left panel.</small></div>
+            <div class="editor-actions">
+              <button id="decompileBytecodeButton" disabled>Decompile Bytecode</button>
+              <button id="decompileSourceButton" disabled>Decompile Source</button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button id="bytecodeTab" class="tab active">Bytecode</button>
+            <button id="sourceTab" class="tab">ActionScript</button>
+            <div class="search-box"><input id="searchInput" placeholder="Find in editor" /><button id="searchButton">Find</button></div>
+          </div>
+
+          <div class="editor-wrap">
+            <textarea id="bytecodeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="AVM1 bytecode mnemonics appear here…" disabled></textarea>
+            <textarea id="sourceEditor" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="ActionScript source appears here…" disabled hidden></textarea>
+          </div>
+
+          <div class="compile-row">
+            <div class="hint" id="editorHint">Bytecode editor uses the original Zlash mnemonics and AVM1 assembler.</div>
+            <div class="compile-buttons"><button id="compileBytecodeButton" class="primary" disabled>Compile Bytecode</button><button id="compileSourceButton" class="primary" disabled>Compile ActionScript</button></div>
+          </div>
+
+          <section class="inspector-panel">
+            <div class="panel-head"><strong id="inspectorTitle">Tag Inspector</strong><div><span id="inspectorMeta">Select a tag to inspect its structure.</span><button id="applyTagButton" class="tiny" disabled>Apply JSON</button></div></div>
+            <textarea id="tagInspectorEditor" spellcheck="false" autocapitalize="off" autocomplete="off" disabled placeholder="Select a Shape, Font, Text or Timeline tag in the structure tree."></textarea>
+          </section>
+
+          <section class="log-panel">
+            <div class="panel-head"><strong>Output / Errors</strong><div><span id="logCount">0 messages</span><button id="clearLogButton" class="tiny">Clear</button></div></div>
+            <div id="log" class="log-content"><div class="log-info">Zlash Mobile is ready. Load a SWF to begin.</div></div>
+          </section>
+        </section>
+      </section>
+
+      <footer class="statusbar"><span id="statusText">Initializing Zlash engine…</span><span id="statusRight">ARM64 Android build target</span></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

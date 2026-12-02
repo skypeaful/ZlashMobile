@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "moduleResolution": "Bundler",
+    "types": []
+  },
+  "files": [
+    "src/types/harfbuzzjs.d.ts",
+    "tests/types/app-test.d.ts",
+    "tests/types/fflate-test.d.ts",
+    "src/types/fengari.d.ts",
+    "src/types/lzma1.d.ts",
+    "src/main.ts",
+    "src/platform.ts"
+  ]
+}
